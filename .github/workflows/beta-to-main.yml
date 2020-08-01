@@ -1,18 +1,17 @@
-name: Release Beta
+name: Beta to Main Release
 on: 
   workflow_dispatch:
 jobs:
   pr:
-    name: Open PR
+    name: Merge Release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Fetch Beta
         run: |
-          git fetch origin beta
-          git pull origin beta
-          git checkout main
-      - name: Merge Beta to Master
+          git pull --no-verify origin beta
+      - name: Merge Beta to Main
         run: |
-          git merge --no-ff beta
-          git push origin master
+          git checkout main
+          git merge --no-verify --no-ff beta
+          git push --no-verify origin main
